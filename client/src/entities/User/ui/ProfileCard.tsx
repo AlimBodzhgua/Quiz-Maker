@@ -34,7 +34,7 @@ export const ProfileCard: FC = memo(() => {
 
 		return () => {
 			if (timerRef.current) {
-				clearInterval(timerRef.current);
+				clearTimeout(timerRef.current);
 			}
 		};
 	}, [isIdCopied, isEmailCopied]);

@@ -142,7 +142,7 @@ const QuizPage: FC = () => {
 							<Heading size='lg' fontWeight='medium' color='white'>
 								{quiz?.title}
 							</Heading>
-							<Flex gap='8px' alignItems='center5' id='hide-in-pdf'>
+							<Flex gap='8px' alignItems='center' id='hide-in-pdf'>
 								{quiz && quiz?.authorId === user?._id && (
 									<PrivacyDrawer quiz={quiz} />
 								)}

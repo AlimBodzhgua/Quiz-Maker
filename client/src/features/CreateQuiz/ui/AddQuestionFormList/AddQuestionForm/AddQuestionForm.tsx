@@ -105,7 +105,7 @@ export const AddQuestionForm: FC<AddQuestionFormProps> = memo((props) => {
 			const quizId = getQueryParam('id');
 			QuestionService.removeQuestionOnServer(quizId, question._id);
 		}
-	}, [question._id]);
+	}, [question._id, isSaved]);
 
 	const onEdit = useCallback(() => {
 		const quizId = getQueryParam('id');

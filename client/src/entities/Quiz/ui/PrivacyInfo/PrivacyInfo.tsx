@@ -83,7 +83,7 @@ export const PrivacyInfo: FC<PrivacyInfoProps> = memo(({ quiz }) => {
 				</Flex>
 			</CardHeader>
 			<CardBody>
-				<Flex direction='column'>
+				<Flex direction='column' mb='5'>
 					<Text mb='10px'>
 						{t('quiz_privacy.info.title')}:
 					</Text>
@@ -123,7 +123,7 @@ export const PrivacyInfo: FC<PrivacyInfoProps> = memo(({ quiz }) => {
 					quiz.privacy.type === 'linkProtected') && (
 					<Flex direction='column' gap='8px'>
 						<Flex alignItems='center'>
-							<Text w='28%'>{t('privacy.info.link_token')}:</Text>
+							<Text w='28%'>{t('quiz_privacy.info.link_token')}:</Text>
 							<InputGroup>
 								<Input
 									value={quiz.privacy.token}
@@ -144,7 +144,7 @@ export const PrivacyInfo: FC<PrivacyInfoProps> = memo(({ quiz }) => {
 						</Flex>
 						<Flex alignItems='center'>
 							<Text w='28%' alignItems='center'>
-								{t('privacy.info.full_link')}:
+								{t('quiz_privacy.info.full_link')}:
 							</Text>
 							<InputGroup>
 								<Input

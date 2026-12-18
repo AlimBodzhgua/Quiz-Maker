@@ -67,10 +67,6 @@ export const quizzesQueryValidation = [
 	query('limit').optional().isNumeric().toInt(),
 ];
 
-export const usersQueryValidation = [
-	query('userId').optional().isString(),
-];
-
 export const rateQuizValidation = [
 	body('rate').notEmpty().isNumeric(),
 ];

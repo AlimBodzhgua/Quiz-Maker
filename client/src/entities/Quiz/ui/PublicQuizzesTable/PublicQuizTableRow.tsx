@@ -17,7 +17,7 @@ interface PublicQuizTableRowProps {
 export const PublicQuizTableRow: FC<PublicQuizTableRowProps> = memo((props) => {
 	const { quiz } = props;
 	const [authorEmail, setAuthorEmail] = useState<string>('');
-	const [participiantsAmount, setParticipiantsAmount] = useState<number>(0);
+	const [participantsAmount, setParticipantsAmount] = useState<number>(0);
 	const [questionsAmount, setQuestionsAmount] = useState<number>(0);
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const formatter = new Intl.DateTimeFormat('en-US', formatterOptions);
@@ -31,7 +31,7 @@ export const PublicQuizTableRow: FC<PublicQuizTableRowProps> = memo((props) => {
 			UserService.getUserData(quiz.authorId),
 		]);
 
-		setParticipiantsAmount(participantsAmount);
+		setParticipantsAmount(participantsAmount);
 		setQuestionsAmount(questionsAmount);
 		setAuthorEmail(user.email);
 
@@ -54,8 +54,8 @@ export const PublicQuizTableRow: FC<PublicQuizTableRowProps> = memo((props) => {
 							overflow: 'hidden',
 						}}
 					>
-{quiz.title}
-     </Link>
+						{quiz.title}
+					</Link>
 					<PrivacyIcons privacy={quiz.privacy} />
 				</Flex>
 			</Td>
@@ -64,7 +64,7 @@ export const PublicQuizTableRow: FC<PublicQuizTableRowProps> = memo((props) => {
 				{isLoading ? <Skeleton height='15px' width='30px' margin='0 0 0 auto' /> : questionsAmount}
 			</Td>
 			<Td isNumeric>
-				{isLoading ? <Skeleton height='15px' width='30px' margin='0 0 0 auto' /> : participiantsAmount}
+				{isLoading ? <Skeleton height='15px' width='30px' margin='0 0 0 auto' /> : participantsAmount}
 			</Td>
 			<Td>{isLoading ? <Skeleton height='15px' width='120px' /> : authorEmail}</Td>
 		</Tr>

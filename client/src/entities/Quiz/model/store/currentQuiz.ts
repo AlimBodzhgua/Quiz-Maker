@@ -109,7 +109,7 @@ export const useCurrentQuiz = create<CurrentQuizState & CurrentQuizAction>()(
 		},
 
 		resetQuizResult: () => {
-			set({ correctAnswers: 0, incorrectAnswers: 0 });
+			set({ correctAnswers: 0, incorrectAnswers: 0, answeredQuestionIds: [] });
 		},
 	})),
 );

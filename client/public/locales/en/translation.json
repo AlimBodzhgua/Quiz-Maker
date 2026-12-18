@@ -208,7 +208,8 @@
 		"unexpected" : "An unexpected error occurred",
 		"fetch_completed_quizzes": "Error fetching completed quizzes!",
 		"fetch_quizzes": "Something went wrong trying to fetch quizzes data. Reload the page or try it later.",
-		"generic_reload": "Reload the page or try it later"
+		"generic_reload": "Reload the page or try it later",
+		"load_failed": "Error loading data"
 	},
 	
 	"table": {

@@ -15,7 +15,6 @@ import {
 } from '@chakra-ui/react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Page } from 'widgets/Page';
 
 import { useUserStore } from '../model/store';
 

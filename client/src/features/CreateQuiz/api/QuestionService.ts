@@ -7,7 +7,7 @@ import { AnswersService } from './AnswersService';
 export class QuestionService {
 	static removeQuestionOnServer = async (quizId: string, questionId: string): Promise<void> => {
 		try {
-			$axios.delete<Question>(`/quizzes/${quizId}/questions/${questionId}`);
+			await $axios.delete<Question>(`/quizzes/${quizId}/questions/${questionId}`);
 		} catch (err) {
 			throw new Error(`Error deleting question ${err}`);
 		}

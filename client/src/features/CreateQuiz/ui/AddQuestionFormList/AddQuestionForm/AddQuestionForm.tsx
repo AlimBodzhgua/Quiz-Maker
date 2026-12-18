@@ -98,18 +98,18 @@ export const AddQuestionForm: FC<AddQuestionFormProps> = memo((props) => {
 		setAnswersList(newAnswers);
 	};
 
-	const handleRemoveQuestion = useCallback(() => {
+	const handleRemoveQuestion = useCallback(async () => {
 		removeQuestion(question._id);
 
 		if (isSaved) {
 			const quizId = getQueryParam('id');
-			QuestionService.removeQuestionOnServer(quizId, question._id);
+			await QuestionService.removeQuestionOnServer(quizId, question._id);
 		}
 	}, [question._id, isSaved]);
 
-	const onEdit = useCallback(() => {
+	const onEdit = useCallback(async () => {
 		const quizId = getQueryParam('id');
-		QuestionService.removeQuestionOnServer(quizId, question._id);
+		await QuestionService.removeQuestionOnServer(quizId, question._id);
 		setIsSaved(false);
 	}, [question._id]);
 

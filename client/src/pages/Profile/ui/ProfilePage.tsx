@@ -4,7 +4,7 @@ import { Page } from 'widgets/Page';
 
 const ProfilePage: FC = () => {
 	return (
-		<Page>
+		<Page centered>
 			<ProfileCard />
 		</Page>
 	);

@@ -50,41 +50,39 @@ export const ProfileCard: FC = memo(() => {
 	};
 
 	return (
-		<Page centered>
-			<Card bgColor='bg.secondary'>
-				<CardHeader display='flex' justifyContent='center' pb='0'>
-					<Heading size='md'>{t('profile.title')}</Heading>
-				</CardHeader>
-				<CardBody>
-					<Flex direction='column' gap='12px' width='320px'>
-						<Text>{t('profile.id')}</Text>
-						<InputGroup>
-							<Input value={user?._id} variant='filled' disabled />
-							<Tooltip label={isIdCopied ? 'copied' : 'copy'} hasArrow>
-								<InputRightElement
-									onClick={onCopyId}
-									_hover={{ cursor: 'pointer' }}
-								>
-									{isIdCopied ? <CheckIcon /> : <CopyIcon />}
-								</InputRightElement>
-							</Tooltip>
-						</InputGroup>
+		<Card bgColor='bg.secondary'>
+			<CardHeader display='flex' justifyContent='center' pb='0'>
+				<Heading size='md'>{t('profile.title')}</Heading>
+			</CardHeader>
+			<CardBody>
+				<Flex direction='column' gap='12px' width='320px'>
+					<Text>{t('profile.id')}</Text>
+					<InputGroup>
+						<Input value={user?._id} variant='filled' disabled />
+						<Tooltip label={isIdCopied ? 'copied' : 'copy'} hasArrow>
+							<InputRightElement
+								onClick={onCopyId}
+								_hover={{ cursor: 'pointer' }}
+							>
+								{isIdCopied ? <CheckIcon /> : <CopyIcon />}
+							</InputRightElement>
+						</Tooltip>
+					</InputGroup>
 
-						<Text>{t('profile.email')}</Text>
-						<InputGroup>
-							<Input value={user?.email} variant='filled' disabled />
-							<Tooltip label={isEmailCopied ? 'copied' : 'copy'} hasArrow>
-								<InputRightElement
-									onClick={onCopyEmail}
-									_hover={{ cursor: 'pointer' }}
-								>
-									{isEmailCopied ? <CheckIcon /> : <CopyIcon />}
-								</InputRightElement>
-							</Tooltip>
-						</InputGroup>
-					</Flex>
-				</CardBody>
-			</Card>
-		</Page>
+					<Text>{t('profile.email')}</Text>
+					<InputGroup>
+						<Input value={user?.email} variant='filled' disabled />
+						<Tooltip label={isEmailCopied ? 'copied' : 'copy'} hasArrow>
+							<InputRightElement
+								onClick={onCopyEmail}
+								_hover={{ cursor: 'pointer' }}
+							>
+								{isEmailCopied ? <CheckIcon /> : <CopyIcon />}
+							</InputRightElement>
+						</Tooltip>
+					</InputGroup>
+				</Flex>
+			</CardBody>
+		</Card>
 	);
 });

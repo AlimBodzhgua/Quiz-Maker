@@ -41,7 +41,7 @@ export const PrivacyInfo: FC<PrivacyInfoProps> = memo(({ quiz }) => {
 		}, 3000);
 
 		return () => {
-			if (timerRef.current) clearInterval(timerRef.current);
+			if (timerRef.current) clearTimeout(timerRef.current);
 		};
 	}, [isLinkCopied, isTokenCopied, isPasswordCopied]);
 

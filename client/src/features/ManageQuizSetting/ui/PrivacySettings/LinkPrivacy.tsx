@@ -22,8 +22,7 @@ export const LinkPrivacy: FC<LinkPrivacyProps> = memo((props) => {
 		}, 3000);
 
 		return () => {
-			if (timerRef.current)
-clearInterval(timerRef.current);
+			if (timerRef.current) clearTimeout(timerRef.current);
 		};
 	}, [isCopied]);
 

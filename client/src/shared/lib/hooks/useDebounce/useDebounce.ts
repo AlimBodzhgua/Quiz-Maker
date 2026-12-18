@@ -11,7 +11,7 @@ export const useDebounce = <T>(value: T, delay: number = 350) => {
 
 		return () => {
 			if (timerRef.current)
-clearTimeout(timerRef.current);
+				clearTimeout(timerRef.current);
 		};
 	}, [value, delay]);
 

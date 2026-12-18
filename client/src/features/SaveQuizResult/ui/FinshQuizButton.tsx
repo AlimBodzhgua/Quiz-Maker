@@ -46,9 +46,9 @@ export const FinishQuizButton: FC<FinishQuizButtonProps> = memo((props) => {
 		<Button
 			onClick={onFinishQuiz}
 			isLoading={isLoading}
-			colorScheme='cyan'
 			color='white'
 			size='md'
+			bgColor='cyan.400'
 		>
 			{t('buttons.finish_quiz')}
 		</Button>

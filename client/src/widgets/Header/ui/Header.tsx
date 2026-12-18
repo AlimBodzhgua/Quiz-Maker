@@ -51,7 +51,7 @@ export const Header: FC = memo(() => {
 			as='header'
 			zIndex='101'
 		>
-			<Heading size='md' color='gray.50' display='flex'>
+			<Heading size='md' color='whiteAlpha.900' display='flex'>
 				<Box fontWeight='medium'>Quiz</Box>
 				Maker
 			</Heading>

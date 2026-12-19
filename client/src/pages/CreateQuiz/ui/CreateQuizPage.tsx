@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { getQueryParam } from 'shared/utils';
-import { Page } from 'widgets/Page';
+import { Page } from 'shared/UI';
 import { useTranslation } from 'react-i18next';
 
 const CreateQuizPage: FC = () => {

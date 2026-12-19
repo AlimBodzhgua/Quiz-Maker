@@ -24,7 +24,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import { Margin, usePDF } from 'react-to-pdf';
 import { NoPrint } from 'shared/lib/components/NoPrint';
 import { useTimer } from 'shared/lib/hooks';
-import { Page } from 'widgets/Page';
+import { Page } from 'shared/UI';
 import { ShareButton } from 'widgets/ShareButton';
 
 import { getMatchedTimerProps } from '../lib/getMatchedTimerProps';

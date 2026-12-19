@@ -3,7 +3,7 @@ import { Box } from '@chakra-ui/react';
 import { PublicQuizzesTable } from 'entities/Quiz';
 import { SearchBar } from 'features/SearchQuizzes';
 import { memo } from 'react';
-import { Page } from 'widgets/Page';
+import { Page } from 'shared/UI';
 
 const PublicQuizzesPage: FC = memo(() => {
 	return (

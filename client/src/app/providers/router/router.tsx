@@ -12,7 +12,7 @@ import { createBrowserRouter, replace } from 'react-router-dom';
 import { AppRoutes } from 'shared/constants';
 import { AuthRequire, ProtectedFromAuthorized } from '../../../features/Auth';
 import { Layout } from '../../Layout/Layout';
-import { PageError } from 'widgets/PageError';
+import { PageError } from 'shared/UI';
 
 export const routes: AppRouteObject[] = [
 	{

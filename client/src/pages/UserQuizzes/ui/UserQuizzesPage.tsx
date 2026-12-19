@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { AppRoutes } from 'shared/constants';
-import { Page } from 'widgets/Page';
+import { Page } from 'shared/UI';
 
 const UserQuizzesPage: FC = () => {
 	const { t } = useTranslation();

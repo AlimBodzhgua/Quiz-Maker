@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { ProfileCard } from 'entities/User';
-import { Page } from 'widgets/Page';
+import { Page } from 'shared/UI';
 
 const ProfilePage: FC = () => {
 	return (

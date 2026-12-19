@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { ArrowBackIcon, RepeatClockIcon } from '@chakra-ui/icons';
 import { Button, Flex, Heading } from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
-import { Page } from 'widgets/Page/ui/Page';
+import { Page } from '../Page/Page';
 
 export const PageError: FC = () => {
 	const { t } = useTranslation();

@@ -2,9 +2,9 @@ import type { FC } from 'react';
 
 import { CheckIcon, CopyIcon } from '@chakra-ui/icons';
 import { Input, InputGroup, InputRightAddon, Tooltip } from '@chakra-ui/react';
-import { QuizService } from 'features/ManageQuizSetting/api/QuizService';
 import { memo, useEffect, useRef, useState } from 'react';
 import { getQueryParam } from 'shared/utils';
+import { QuizService } from '../../api/QuizService';
 
 interface LinkPrivacyProps {
 	link: string;

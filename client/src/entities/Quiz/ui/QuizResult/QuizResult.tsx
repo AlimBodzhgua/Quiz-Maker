@@ -1,11 +1,11 @@
 import type { FC, ReactNode } from 'react';
 import { DownloadIcon } from '@chakra-ui/icons';
 import { Box, Button, Divider, Flex, Heading, Text } from '@chakra-ui/react';
-import { useCurrentQuiz } from 'entities/Quiz/model/store/currentQuiz';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Margin, usePDF } from 'react-to-pdf';
 import { PrintButton } from 'shared/UI';
+import { useCurrentQuiz } from '../../model/store/currentQuiz';
 
 type QuizRatingParams = {
 	quizId: string;

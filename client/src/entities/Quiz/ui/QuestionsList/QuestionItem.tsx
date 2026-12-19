@@ -1,6 +1,10 @@
 import type { FC } from 'react';
 import type { Answer, Question, QuestionType } from '../../model/types';
 import {
+	Alert,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
 	Box,
 	Button,
 	Card,
@@ -37,17 +41,27 @@ export const QuestionItem: FC<QuestionItemProps> = memo(({ question }) => {
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [answers, setAnswers] = useState<Answer[]>([]);
 	const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
-
-	const initAnswers = async () => {
-		if (currentQuiz) {
-			setIsLoading(true);
-			const answers = await AnswersService.fetchQuestionAnswers(currentQuiz._id, question._id);
-			setAnswers(answers);
-			setIsLoading(false);
-		}
-	};
+	const [isError, setIsError] = useState<boolean>(false);
 
 	useEffect(() => {
+		if (!currentQuiz) return;
+
+		const initAnswers = async () => {
+			setIsLoading(true);
+
+			try {
+				const answers = await AnswersService.fetchQuestionAnswers(
+					currentQuiz._id,
+					question._id,
+				);
+				setAnswers(answers);
+			} catch (err) {
+				setIsError(true);
+			} finally {
+				setIsLoading(false);
+			}
+		};
+
 		initAnswers();
 	}, []);
 
@@ -103,12 +117,30 @@ export const QuestionItem: FC<QuestionItemProps> = memo(({ question }) => {
 						)}
 					</Flex>
 				</CardHeader>
-				<CardBody>{mapToQuestionTypeAnswers[question.type]}</CardBody>
-				<CardFooter justify='flex-end' pt='0'>
-					<Button size='sm' onClick={onSubmit} disabled={isSubmitted}>
-						{t('buttons.submit_answer')}
-					</Button>
-				</CardFooter>
+				{isError ? (
+					<Alert status='error' variant='left-accent' my='5'>
+						<Flex direction='column'>
+							<Flex>
+								<AlertIcon />
+								<AlertTitle>{t('Error fetching answers!')}</AlertTitle>
+							</Flex>
+							<AlertDescription p='0 32px'>
+								{t(
+									'Something went wrong trying to fetch answers. Reload the page or try it later.',
+								)}
+							</AlertDescription>
+						</Flex>
+					</Alert>
+				) : (
+					<>
+						<CardBody>{mapToQuestionTypeAnswers[question.type]}</CardBody>
+						<CardFooter justify='flex-end' pt='0'>
+							<Button size='sm' onClick={onSubmit} disabled={isSubmitted}>
+								{t('buttons.submit_answer')}
+							</Button>
+						</CardFooter>
+					</>
+				)}
 			</Card>
 		</ListItem>
 	);

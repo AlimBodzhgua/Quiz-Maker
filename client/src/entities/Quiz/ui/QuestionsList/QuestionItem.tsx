@@ -122,12 +122,10 @@ export const QuestionItem: FC<QuestionItemProps> = memo(({ question }) => {
 						<Flex direction='column'>
 							<Flex>
 								<AlertIcon />
-								<AlertTitle>{t('Error fetching answers!')}</AlertTitle>
+								<AlertTitle>{t('errors.fetch_answers_title')}</AlertTitle>
 							</Flex>
 							<AlertDescription p='0 32px'>
-								{t(
-									'Something went wrong trying to fetch answers. Reload the page or try it later.',
-								)}
+								{t('errors.fetch_answers')}
 							</AlertDescription>
 						</Flex>
 					</Alert>

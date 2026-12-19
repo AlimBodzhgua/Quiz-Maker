@@ -46,10 +46,10 @@ export const CompletedQuizzesList: FC = memo(() => {
 				<Flex direction='column'>
 					<Flex>
 						<AlertIcon />
-						<AlertTitle>{t('errors.fetch_completed_quizzes')}</AlertTitle>
+						<AlertTitle>{t('errors.fetch_completed_quizzes_title')}</AlertTitle>
 					</Flex>
 					<AlertDescription p='0 32px'>
-						{t('errors.fetch_quizzes')}
+						{t('errors.fetch_completed_quizzes')}
 					</AlertDescription>
 				</Flex>
 			</Alert>

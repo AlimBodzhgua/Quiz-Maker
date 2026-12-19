@@ -46,10 +46,12 @@ export const QuizTable: FC<QuizTableProps> = memo((props) => {
 				<Flex direction='column'>
 					<Flex>
 						<AlertIcon />
-						<AlertTitle>{t('Error fetching quizzes!')}</AlertTitle>
+						<AlertTitle>
+							{t('errors.fetch_quizzes_title')}
+						</AlertTitle>
 					</Flex>
 					<AlertDescription p='0 32px'>
-						{t('Something went wrong trying to fetch quizzes data. Reload the page or try it later.')}
+						{t('errors.fetch_quizzes')}
 					</AlertDescription>
 				</Flex>
 			</Alert>

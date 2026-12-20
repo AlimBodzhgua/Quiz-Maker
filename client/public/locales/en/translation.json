@@ -206,6 +206,7 @@
 
 	"errors": {
 		"unexpected" : "An unexpected error occurred",
+		"login": "Incorrect email or password",
 		
 		"fetch_completed_quizzes_title": "Error fetching completed quizzes",
 		"fetch_completed_quizzes": "Something went wrong trying to fetch completed quizzes. Reload the page or try it later.",

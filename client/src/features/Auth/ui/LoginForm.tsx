@@ -2,8 +2,12 @@ import type { FC } from 'react';
 
 import { EmailIcon, LockIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
 import {
+	Alert,
+	AlertDescription,
+	AlertIcon,
 	Button,
 	Card,
+	Flex,
 	Heading,
 	Input,
 	InputGroup,
@@ -43,9 +47,9 @@ export const LoginForm: FC = memo(() => {
 
 	const onToggleShowPassword = () => setShowPassword((prev) => !prev);
 
-	const handleLogin = async () => {
+	const handleLogin = async (e: React.FormEvent) => {
+		e.preventDefault();
 		await signInUser(email, password);
-		window.location.replace('/user-quizzes');
 	};
 
 	return (
@@ -58,6 +62,7 @@ export const LoginForm: FC = memo(() => {
 			gap='10px'
 			p='14px 18px'
 			as='form'
+			onSubmit={handleLogin}
 		>
 			<Heading size='xl' mb='12px' color='gray.600'>
 				{t('auth.login.title')}
@@ -97,9 +102,21 @@ export const LoginForm: FC = memo(() => {
 					</Button>
 				</InputRightElement>
 			</InputGroup>
+			{true && (
+				<Alert
+					status='error'
+					variant='left-accent'
+				>
+					<Flex direction='column'>
+						<Flex>
+							<AlertIcon />
+							<AlertDescription>{t('errors.login')}</AlertDescription>
+						</Flex>
+					</Flex>
+				</Alert>
+			)}
 			<Button
-				onClick={handleLogin}
-				disabled={isLoading}
+				isLoading={isLoading}
 				bgColor='cyan.400'
 				color='white'
 				w='100%'

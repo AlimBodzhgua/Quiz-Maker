@@ -115,13 +115,13 @@ export const Header: FC = memo(() => {
 						</Menu>
 					</Flex>
 				) : (
-					<Flex gap='10px'>
+					<Flex gap='10px' align='center'>
 						<WrapItem>
 							<Button
 								to={AppRoutes.REGISTER}
 								as={RouterLink}
 								variant='outline'
-								color='gray.50'
+								color='whiteAlpha.900'
 								size='sm'
 								_hover={{ bg: 'gray.700' }}
 							>
@@ -133,7 +133,7 @@ export const Header: FC = memo(() => {
 								to={AppRoutes.LOGIN}
 								as={RouterLink}
 								variant='outline'
-								color='gray.50'
+								color='whiteAlpha.900'
 								size='sm'
 								_hover={{ bg: 'gray.700' }}
 							>

@@ -91,8 +91,8 @@ export const LoginForm: FC = memo(() => {
 				<InputRightElement width='4.5rem'>
 					<Button variant='unstyled' onClick={onToggleShowPassword}>
 						{showPassword
-							? <ViewOffIcon color='#000' />
-							: <ViewIcon color='#000' />
+							? <ViewOffIcon color='#726e6e' />
+							: <ViewIcon color='#726e6e' />
 						}
 					</Button>
 				</InputRightElement>
@@ -100,7 +100,7 @@ export const LoginForm: FC = memo(() => {
 			<Button
 				onClick={handleLogin}
 				disabled={isLoading}
-				colorScheme='cyan'
+				bgColor='cyan.400'
 				color='white'
 				w='100%'
 				mt='20px'

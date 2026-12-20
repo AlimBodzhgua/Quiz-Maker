@@ -99,7 +99,7 @@ export const RegisterForm: FC = memo(() => {
 			<Button
 				onClick={handleRegister}
 				disabled={isLoading}
-				colorScheme='cyan'
+				bgColor='cyan.400'
 				color='white'
 				w='100%'
 				mt='20px'

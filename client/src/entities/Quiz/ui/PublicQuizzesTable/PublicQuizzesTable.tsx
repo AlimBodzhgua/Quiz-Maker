@@ -12,7 +12,8 @@ export const PublicQuizzesTable: FC = memo(() => {
 	const { quizzes, publicPagesAmount } = useQuizzes({ type: 'public' });
 	const getPublicQuizzesStatus = useQuizzesStore((state) => state.getPublicQuizzesStatus);
 	const page = useQuizzesStore((state) => state.page);
-	const isLoading = getPublicQuizzesStatus === 'pending';
+	const isIdle = getPublicQuizzesStatus === 'idle';
+	const isLoading = isIdle || getPublicQuizzesStatus === 'pending';
 	const haveError = getPublicQuizzesStatus === 'failed';
 
 	return (

@@ -16,7 +16,8 @@ export const UserQuizzesTable: FC<UserQuizzesTableProps> = memo(({ userId }) => 
 	const { quizzes, usersPagesAmount } = useQuizzes({ type: 'users', userId });
 	const getUserQuizzesStatus = useQuizzesStore((state) => state.getUserQuizzesStatus);
 	const page = useQuizzesStore((state) => state.page);
-	const isLoading = getUserQuizzesStatus === 'pending';
+	const isIdle = getUserQuizzesStatus === 'idle';
+	const isLoading = isIdle || getUserQuizzesStatus === 'pending';
 	const haveError = getUserQuizzesStatus === 'failed';
 
 	const handlePageChange = (page: number) => {

@@ -1,21 +1,18 @@
 import type { FC, ReactNode } from 'react';
 import { useUserStore } from 'entities/User';
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
+import { AppRoutes } from 'shared/constants';
 
 interface ProtectedFromAuthorizedProps {
 	children: ReactNode;
 }
 
 export const ProtectedFromAuthorized: FC<ProtectedFromAuthorizedProps> = ({ children }) => {
-	const navigate = useNavigate();
 	const isAuthenticated = useUserStore((state) => state.user);
 
-	useEffect(() => {
-		if (isAuthenticated) {
-			navigate('/public-quizzes');
-		}
-	}, [isAuthenticated, navigate]);
+	if (isAuthenticated) {
+		return <Navigate to={AppRoutes.PUBLIC_QUIZZES} replace />;
+	}
 
 	return children;
 };

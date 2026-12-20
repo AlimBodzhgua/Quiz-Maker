@@ -6,11 +6,11 @@ export const useSignInUser = () => {
 	const resetStatuses = useUserStore((state) => state.resetStatuses);
 	const status = useUserStore((state) => state.signInStatus);
 	const isLoading = status === 'pending';
-	const error = status === 'failed';
+	const hasError = status === 'failed';
 
 	useEffect(() => {
 		resetStatuses();
 	}, []);
 
-	return { signInUser, isLoading, error };
+	return { signInUser, isLoading, hasError };
 };

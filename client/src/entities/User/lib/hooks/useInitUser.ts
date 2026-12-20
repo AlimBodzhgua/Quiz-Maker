@@ -7,7 +7,7 @@ export const useInitUser = () => {
 	const isAuthorized = !!user;
 	const status = useUserStore((state) => state.initUserStatus);
 	const isLoading = status === 'pending';
-	const error = status === 'failed';
+	const hasError = status === 'failed';
 
 	const initUserAuth = useCallback(() => {
 		const token = localStorage.getItem('authToken');
@@ -17,5 +17,5 @@ export const useInitUser = () => {
 		}
 	}, [initUser]);
 
-	return { initUserAuth, isLoading, error, isAuthorized };
+	return { initUserAuth, isLoading, hasError, isAuthorized };
 };

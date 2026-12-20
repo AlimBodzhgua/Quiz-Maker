@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 export const RegisterForm: FC = memo(() => {
 	const { t } = useTranslation();
-	const { signUpUser, isLoading, error } = useSignUpUser();
+	const { signUpUser, isLoading, hasError } = useSignUpUser();
 	const [email, setEmail] = useState<string>('');
 	const [password, setPassword] = useState<string>('');
 	const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -76,7 +76,7 @@ export const RegisterForm: FC = memo(() => {
 					onChange={onEmailChange}
 					variant='filled'
 					size='md'
-					isInvalid={!!error}
+					isInvalid={!!hasError}
 				/>
 			</InputGroup>
 			<InputGroup>
@@ -87,7 +87,7 @@ export const RegisterForm: FC = memo(() => {
 					value={password}
 					onChange={onPasswordChange}
 					type={showPassword ? 'text' : 'password'}
-					isInvalid={!!error}
+					isInvalid={!!hasError}
 					placeholder={t('Password')}
 					variant='filled'
 					size='md'
@@ -102,7 +102,7 @@ export const RegisterForm: FC = memo(() => {
 				</InputRightElement>
 			</InputGroup>
 
-			{error && (
+			{hasError && (
 				<Alert
 					status='error'
 					variant='left-accent'

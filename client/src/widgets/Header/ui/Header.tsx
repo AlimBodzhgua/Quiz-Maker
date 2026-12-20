@@ -33,7 +33,7 @@ import ListBulletsIcon from '../assets/unorderedList.svg';
 export const Header: FC = memo(() => {
 	const { t } = useTranslation();
 	const { signOut, isAuthorized } = useSignOutUser();
-	const { reset: resetQuizzes } = useQuizzesStore();
+	const resetQuizzes = useQuizzesStore((state) => state.reset);
 	const navigate = useNavigate();
 
 	const handleLogout = () => {

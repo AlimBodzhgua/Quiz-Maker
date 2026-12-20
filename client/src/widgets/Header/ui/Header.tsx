@@ -125,7 +125,7 @@ export const Header: FC = memo(() => {
 								size='sm'
 								_hover={{ bg: 'gray.700' }}
 							>
-								{t('Register')}
+								{t('auth.register.button')}
 							</Button>
 						</WrapItem>
 						<WrapItem>
@@ -137,7 +137,7 @@ export const Header: FC = memo(() => {
 								size='sm'
 								_hover={{ bg: 'gray.700' }}
 							>
-								{t('Login')}
+								{t('auth.login.button')}
 							</Button>
 						</WrapItem>
 					</Flex>

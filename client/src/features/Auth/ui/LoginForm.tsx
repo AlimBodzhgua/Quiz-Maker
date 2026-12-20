@@ -102,7 +102,7 @@ export const LoginForm: FC = memo(() => {
 					</Button>
 				</InputRightElement>
 			</InputGroup>
-			{true && (
+			{error && (
 				<Alert
 					status='error'
 					variant='left-accent'
@@ -117,6 +117,7 @@ export const LoginForm: FC = memo(() => {
 			)}
 			<Button
 				isLoading={isLoading}
+				type='submit'
 				bgColor='cyan.400'
 				color='white'
 				w='100%'

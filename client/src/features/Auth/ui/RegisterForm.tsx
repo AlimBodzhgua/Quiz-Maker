@@ -1,8 +1,12 @@
 import type { FC } from 'react';
 import { EmailIcon, LockIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
 import {
+	Alert,
+	AlertDescription,
+	AlertIcon,
 	Button,
 	Card,
+	Flex,
 	Heading,
 	Input,
 	InputGroup,
@@ -42,9 +46,9 @@ export const RegisterForm: FC = memo(() => {
 
 	const onToggleShowPassword = () => setShowPassword((prev) => !prev);
 
-	const handleRegister = async () => {
+	const handleRegister = async (e: React.FormEvent) => {
+		e.preventDefault();
 		await signUpUser(email, password);
-		window.location.replace('/user-quizzes');
 	};
 
 	return (
@@ -57,6 +61,7 @@ export const RegisterForm: FC = memo(() => {
 			gap='10px'
 			p='14px 18px'
 			as='form'
+			onSubmit={handleRegister}
 		>
 			<Heading size='xl' color='gray.600' mb='12px'>
 				{t('auth.register.title')}
@@ -90,15 +95,30 @@ export const RegisterForm: FC = memo(() => {
 				<InputRightElement width='4.5rem'>
 					<Button variant='unstyled' onClick={onToggleShowPassword}>
 						{showPassword
-							? <ViewOffIcon color='#000' />
-							: <ViewIcon color='#000' />
+							? <ViewOffIcon color='##726e6e' />
+							: <ViewIcon color='##726e6e' />
 						}
 					</Button>
 				</InputRightElement>
 			</InputGroup>
+
+			{error && (
+				<Alert
+					status='error'
+					variant='left-accent'
+				>
+					<Flex direction='column'>
+						<Flex>
+							<AlertIcon />
+							<AlertDescription>{t('errors.register')}</AlertDescription>
+						</Flex>
+					</Flex>
+				</Alert>
+			)}
+
 			<Button
-				onClick={handleRegister}
-				disabled={isLoading}
+				isLoading={isLoading}
+				type='submit'
 				bgColor='cyan.400'
 				color='white'
 				w='100%'

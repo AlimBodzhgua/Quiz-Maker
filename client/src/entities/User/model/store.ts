@@ -107,8 +107,8 @@ export const useUserStore = create<UserAction & UserState>()(
 
 				set({ user, signUpStatus: 'success' }, false, 'signUpSuccess');
 			} catch (err) {
-				const errorMsg = err instanceof Error ? err.message : 'signin error';
-
+				const errorMsg = err instanceof Error ? err.message : 'signup error';
+				console.log(errorMsg)
 				set({ signUpStatus: 'failed', error: errorMsg }, false, 'signUpFailed');
 			}
 		},

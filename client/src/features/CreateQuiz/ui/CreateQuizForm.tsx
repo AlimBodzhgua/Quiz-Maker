@@ -42,6 +42,7 @@ export const CreateQuizForm: FC<CreateQuizFormProps> = memo((props) => {
 	} = useDisclosure();
 	const [title, setTitle] = useState<string>('');
 	const [isSaved, setIsSaved] = useState<boolean>(false);
+	const [isDeleting, setIsDeleting] = useState<boolean>(false);
 	const { isHover, hoverProps } = useHover();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const createQuiz = useCreateQuiz((state) => state.createQuiz);
@@ -60,7 +61,9 @@ export const CreateQuizForm: FC<CreateQuizFormProps> = memo((props) => {
 
 	const onRemove = async () => {
 		if (quizId) {
+			setIsDeleting(true);
 			await removeQuiz(quizId);
+			setIsDeleting(false);
 			onClose();
 			navigate('/');
 		}
@@ -122,6 +125,7 @@ export const CreateQuizForm: FC<CreateQuizFormProps> = memo((props) => {
 								<EditIcon />
 							</Button>
 							<AppDialog
+								isLoading={isDeleting}
 								header={t('quiz_dialog.delete.quiz.title')}
 								body={t('quiz_dialog.delete.confirm_single')}
 								actionText={t('buttons.delete')}

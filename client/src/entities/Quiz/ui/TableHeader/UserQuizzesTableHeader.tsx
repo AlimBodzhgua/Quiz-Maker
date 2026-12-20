@@ -13,13 +13,16 @@ export const UserQuizzesTableHeader: FC = memo(() => {
 	const { t } = useTranslation();
 	const { isOpen, onOpen, onClose } = useDisclosure();
 	const resetSelectedList = useQuizzesStore((state) => state.resetSelectedList);
-	const selectedQuizzes = useQuizzesStore((state) => state.selectedQuizzes);
+	const selectedQuizzesIds = useQuizzesStore((state) => state.selectedQuizzesIds);
 	const isSelecting = useQuizzesStore((state) => state.isSelecting);
 	const removeSelectedList = useQuizzesStore((state) => state.removeSelectedList);
 	const [activeField, setActiveField] = useState<SortFieldType | null>(null);
+	const [isLoading, setIsLoading] = useState<boolean>(false);
 
-	const handleRemove = useCallback(() => {
-		removeSelectedList();
+	const handleRemove = useCallback(async () => {
+		setIsLoading(true);
+		await removeSelectedList();
+		setIsLoading(false);
 		onClose();
 	}, []);
 
@@ -41,12 +44,13 @@ export const UserQuizzesTableHeader: FC = memo(() => {
 							color='blue.600'
 							borderColor='blue.600'
 							borderWidth='2px'
-							disabled={!selectedQuizzes.length}
+							disabled={!selectedQuizzesIds.length}
 							onClick={resetSelectedList}
 						>
 							<MinusIcon />
 						</Button>
 						<AppDialog
+							isLoading={isLoading}
 							isOpen={isOpen}
 							header={t('quiz_dialog.delete.selected_quiz.title')}
 							body={t('quiz_dialog.delete.confirm_bulk')}
@@ -62,7 +66,7 @@ export const UserQuizzesTableHeader: FC = memo(() => {
 								color='red.600'
 								borderColor='red.600'
 								borderWidth='2px'
-								disabled={!selectedQuizzes.length}
+								disabled={!selectedQuizzesIds.length}
 								onClick={onOpen}
 							>
 								<DeleteIcon />

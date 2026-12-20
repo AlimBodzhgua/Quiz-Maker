@@ -9,7 +9,7 @@ interface QuizState {
 	error?: string;
 
 	isSelecting: boolean;
-	selectedQuizzes: string[];
+	selectedQuizzesIds: string[];
 
 	limit: number;
 	page: number;
@@ -31,7 +31,7 @@ interface QuizAction {
 	isSelectedQuiz: (quizId: string) => boolean;
 	fullResetSelectState: () => void;
 	resetSelectedList: () => void;
-	removeSelectedList: () => void;
+	removeSelectedList: () => Promise<void>;
 }
 
 export const useQuizzesStore = create<QuizState & QuizAction>()(
@@ -43,7 +43,7 @@ export const useQuizzesStore = create<QuizState & QuizAction>()(
 		page: 1,
 
 		isSelecting: false,
-		selectedQuizzes: [],
+		selectedQuizzesIds: [],
 
 		getUserQuizzesStatus: 'idle',
 		getPublicQuizzesStatus: 'idle',
@@ -154,28 +154,29 @@ export const useQuizzesStore = create<QuizState & QuizAction>()(
 		},
 
 		selectQuiz: (quizId) => {
-			set({ selectedQuizzes: [...get().selectedQuizzes, quizId] });
+			set({ selectedQuizzesIds: [...get().selectedQuizzesIds, quizId] });
 		},
 
 		deselectQuiz: (quizId) => {
-			set({ selectedQuizzes: get().selectedQuizzes.filter((quiz) => quiz !== quizId) });
+			set({ selectedQuizzesIds: get().selectedQuizzesIds.filter((quiz) => quiz !== quizId) });
 		},
 
-		isSelectedQuiz: (quizId) => get().selectedQuizzes.includes(quizId),
+		isSelectedQuiz: (quizId) => get().selectedQuizzesIds.includes(quizId),
 
 		fullResetSelectState: () => {
-			set({ selectedQuizzes: [], isSelecting: false });
+			set({ selectedQuizzesIds: [], isSelecting: false });
 		},
 
 		resetSelectedList: () => {
-			set({ selectedQuizzes: [] });
+			set({ selectedQuizzesIds: [] });
 		},
 
-		removeSelectedList: () => {
-			const promises = get().selectedQuizzes.map((quiz) => {
-				return get().removeQuiz(quiz);
-			});
-			Promise.all(promises);
+		removeSelectedList: async () => {
+			const ids = get().selectedQuizzesIds;
+
+			await Promise.all(ids.map((id) => get().removeQuiz(id)));
+
+			set({ selectedQuizzesIds: [], isSelecting: false });
 		},
 	})),
 );

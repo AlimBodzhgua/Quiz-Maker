@@ -28,8 +28,8 @@ export const UserQuizTableRow: FC<UserQuizTableRowProps> = memo(({ quiz }) => {
 	const selectQuiz = useQuizzesStore((state) => state.selectQuiz);
 	const deselectQuiz = useQuizzesStore((state) => state.deselectQuiz);
 	const removeQuiz = useQuizzesStore((state) => state.removeQuiz);
-	const selectedQuizzes = useQuizzesStore((state) => state.selectedQuizzes);
-	const isQuizSelected = useMemo(() => selectedQuizzes.includes(quiz._id), [selectedQuizzes, quiz._id]);
+	const selectedQuizzesIds = useQuizzesStore((state) => state.selectedQuizzesIds);
+	const isQuizSelected = useMemo(() => selectedQuizzesIds.includes(quiz._id), [selectedQuizzesIds, quiz._id]);
 
 	const formatter = new Intl.DateTimeFormat('en-US', formatterOptions);
 

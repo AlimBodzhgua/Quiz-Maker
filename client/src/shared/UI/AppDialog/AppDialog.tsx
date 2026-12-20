@@ -18,6 +18,7 @@ interface AppDialogProps extends Omit<AlertDialogProps, 'leastDestructiveRef' | 
 	body: ReactNode;
 	actionText: string;
 	isOpen: boolean;
+	isLoading?: boolean;
 	children?: ReactNode | ReactElement;
 	onClose: () => void;
 	actionHandler: () => void;
@@ -29,6 +30,7 @@ export const AppDialog: FC<AppDialogProps> = memo((props) => {
 		body,
 		actionText,
 		isOpen,
+		isLoading,
 		children,
 		onClose,
 		actionHandler,
@@ -59,7 +61,13 @@ export const AppDialog: FC<AppDialogProps> = memo((props) => {
 							<Button onClick={onClose} ref={cancelRef}>
 								{t('buttons.cancel')}
 							</Button>
-							<Button colorScheme='red' onClick={actionHandler} ml={3}>
+							<Button
+								ml={3}
+								bgColor='red.500'
+								color='whiteAlpha.900'
+								onClick={actionHandler}
+								isLoading={isLoading}
+							>
 								{actionText}
 							</Button>
 						</AlertDialogFooter>

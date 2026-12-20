@@ -25,6 +25,7 @@ interface QuizAction {
 	removeQuiz: (quizId: string) => Promise<void>;
 	setSortedAndFilteredQuizzes: (quizzes: Quiz[]) => void;
 
+	reset: () => void;
 	toggleSelect: () => void;
 	selectQuiz: (quizId: string) => void;
 	deselectQuiz: (quizId: string) => void;
@@ -34,20 +35,26 @@ interface QuizAction {
 	removeSelectedList: () => Promise<void>;
 }
 
+const initialState: QuizState = {
+	quizzes: [],
+	sortedAndFilteredQuizzes: [],
+
+	limit: 12,
+	page: 1,
+
+	isSelecting: false,
+	selectedQuizzesIds: [],
+
+	getUserQuizzesStatus: 'idle',
+	getPublicQuizzesStatus: 'idle',
+	removeQuizStatus: 'idle',
+} as const;
+
 export const useQuizzesStore = create<QuizState & QuizAction>()(
 	devtools((set, get) => ({
-		quizzes: [],
-		sortedAndFilteredQuizzes: [],
+		...initialState,
 
-		limit: 12,
-		page: 1,
-
-		isSelecting: false,
-		selectedQuizzesIds: [],
-
-		getUserQuizzesStatus: 'idle',
-		getPublicQuizzesStatus: 'idle',
-		removeQuizStatus: 'idle',
+		reset: () => set(initialState, false, 'reset'),
 
 		getUserQuizzes: async (userId, page = 1) => {
 			set({ getUserQuizzesStatus: 'pending', page }, false, 'getUserQuizzesPending');

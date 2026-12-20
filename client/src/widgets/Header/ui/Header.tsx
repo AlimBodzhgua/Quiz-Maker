@@ -16,6 +16,7 @@ import {
 	WrapItem,
 } from '@chakra-ui/react';
 import { useSignOutUser } from 'entities/User';
+import { useQuizzesStore } from 'entities/Quiz';
 import { LangSwitcher } from 'features/LangSwitcher';
 import { ThemeSwitcher } from 'features/ThemeSwitcher';
 import { memo } from 'react';
@@ -32,10 +33,12 @@ import ListBulletsIcon from '../assets/unorderedList.svg';
 export const Header: FC = memo(() => {
 	const { t } = useTranslation();
 	const { signOut, isAuthorized } = useSignOutUser();
+	const { reset: resetQuizzes } = useQuizzesStore();
 	const navigate = useNavigate();
 
 	const handleLogout = () => {
 		signOut();
+		resetQuizzes();
 		navigate('/login');
 	};
 

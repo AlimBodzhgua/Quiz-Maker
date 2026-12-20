@@ -54,13 +54,13 @@ export class UserService {
 		const isValidPassword = await bcrypt.compare(password, user._doc.passwordHash);
 
 		if (!isValidPassword) {
-			throw ApiError.BadRequest('Wrond password or email');
+			throw ApiError.BadRequest('Wrong password or email');
 		}
 
 		const token = TokenService.generateToken(user._id);
 
 		const { passwordHash, ...userData } = user._doc;
 
-		return { userData, token };
+		return { ...userData, token };
 	};
 }

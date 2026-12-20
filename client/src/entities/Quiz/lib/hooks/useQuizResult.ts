@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import { QuizService } from '../../api/QuizService';
 import { useCurrentQuiz } from '../../model/store/currentQuiz';
 import { calculatePassedTime } from '../calculatePassedTime';
@@ -39,7 +38,7 @@ export const useQuizResult = (time: QuizResultProps) => {
 		}
 	};
 
-	const saveQuizResult = useCallback(async () => {
+	const saveQuizResult = async () => {
 		if (quizId && quizTitle) {
 			let timeResult;
 
@@ -53,13 +52,13 @@ export const useQuizResult = (time: QuizResultProps) => {
 
 			await QuizService.saveQuizResult({
 				quizId,
-				quizTitle: quizId,
+				quizTitle,
 				correct: correctAnswers,
 				incorrect: incorrectAnswers,
 				timeResult,
 			});
 		}
-	}, [incorrectAnswers, correctAnswers]);
+	};
 
 	return {
 		saveQuizResult,

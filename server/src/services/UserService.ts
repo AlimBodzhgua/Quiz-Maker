@@ -45,7 +45,7 @@ export class UserService {
 
 		const { passwordHash, ...userData } = user._doc;
 
-		return { userData, token };
+		return { ...userData, token };
 	};
 
 	static login = async (email: string, password: string) => {

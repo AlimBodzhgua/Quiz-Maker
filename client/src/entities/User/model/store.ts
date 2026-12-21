@@ -7,7 +7,7 @@ import { devtools } from 'zustand/middleware';
 interface UserState {
 	user: User | null;
 	error?: string;
-	_mounted: boolean;
+	isInitialized: boolean;
 
 	signInStatus: 'idle' | 'pending' | 'success' | 'failed';
 	signUpStatus: 'idle' | 'pending' | 'success' | 'failed';
@@ -19,7 +19,7 @@ interface UserAction {
 	signUpUser: (email: string, password: string) => Promise<void>;
 	resetStatuses: () => void;
 	signOutUser: () => void;
-	initUser: () => void;
+	initUser: () => Promise<void>;
 }
 
 export const useUserStore = create<UserAction & UserState>()(
@@ -28,7 +28,7 @@ export const useUserStore = create<UserAction & UserState>()(
 		signInStatus: 'idle',
 		signUpStatus: 'idle',
 		initUserStatus: 'idle',
-		_mounted: false,
+		isInitialized: false,
 
 		signOutUser: () => {
 			set({ user: null }, false, 'signOut');
@@ -44,26 +44,29 @@ export const useUserStore = create<UserAction & UserState>()(
 		},
 
 		initUser: async () => {
+			const token = localStorage.getItem(AUTH_LOCALSTORAGE_KEY);
+			
+			if (!token) {
+				set({ isInitialized: true }, false, 'initUserNoToken');
+				return;
+			}
+			
 			set({ initUserStatus: 'pending' }, false, 'initUserPending');
 
 			try {
-				const response = await $axios.get<User>('/users/auth/me');
+				const { data } = await $axios.get<User>('/users/auth/me');
 
-				const user = {
-					_id: response.data._id,
-					email: response.data.email,
-					token: response.data.token,
-				};
+				localStorage.setItem(AUTH_LOCALSTORAGE_KEY, data.token);
 
-				localStorage.setItem(AUTH_LOCALSTORAGE_KEY, user.token);
-
-				set({ user, _mounted: true, initUserStatus: 'success' }, false, 'initUserSuccess');
+				set({ user: data, isInitialized: true, initUserStatus: 'success' }, false, 'initUserSuccess');
 			} catch (err) {
+				localStorage.removeItem(AUTH_LOCALSTORAGE_KEY);
+
 				const errorMsg = err instanceof Error ? err.message : 'initUser error';
 
 				set({ initUserStatus: 'failed', error: errorMsg }, false, 'initUserFailed');
 			} finally {
-				set({ _mounted: true }, false, 'initUserMounted');
+				set({ isInitialized: true }, false, 'initUserDone');
 			}
 		},
 

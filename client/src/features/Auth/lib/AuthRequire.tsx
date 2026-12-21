@@ -1,23 +1,25 @@
 import type { FC, ReactNode } from 'react';
 import { useUserStore } from 'entities/User';
-import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { AppRoutes } from 'shared/constants';
+import { AppLoader } from 'shared/UI';
 
 interface AuthRequireProps {
 	children: ReactNode;
 }
 
 export const AuthRequire: FC<AuthRequireProps> = ({ children }) => {
-	const isAuthorized = useUserStore((state) => state.user);
-	const [authMounted, setAuthMounted] = useState<boolean>(false);
+	const user = useUserStore((state) => state.user);
+	const isInitialized = useUserStore((state) => state.isInitialized);
+	const location = useLocation();
 
-	useEffect(() => {
-		setAuthMounted(true);
-	}, []);
+	if (!isInitialized) {
+		return <AppLoader />
+	}
 
-	if (!isAuthorized && authMounted) {
-		return <Navigate to={AppRoutes.LOGIN} />;
+	if (!user) {
+		const from = location.pathname + location.search;
+		return <Navigate to={AppRoutes.LOGIN} state={{ from }} replace />;
 	}
 
 	return children;

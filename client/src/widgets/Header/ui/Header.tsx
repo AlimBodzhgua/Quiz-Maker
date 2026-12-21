@@ -15,7 +15,7 @@ import {
 	Text,
 	WrapItem,
 } from '@chakra-ui/react';
-import { useSignOutUser } from 'entities/User';
+import { useUserStore } from 'entities/User';
 import { useQuizzesStore } from 'entities/Quiz';
 import { LangSwitcher } from 'features/LangSwitcher';
 import { ThemeSwitcher } from 'features/ThemeSwitcher';
@@ -32,8 +32,11 @@ import ListBulletsIcon from '../assets/unorderedList.svg';
 
 export const Header: FC = memo(() => {
 	const { t } = useTranslation();
-	const { signOut, isAuthorized } = useSignOutUser();
+	const user = useUserStore((state) => state.user);
+	const isInitialized = useUserStore((state) => state.isInitialized);
+	const signOut = useUserStore((state) => state.signOutUser);
 	const resetQuizzes = useQuizzesStore((state) => state.reset);
+	
 	const navigate = useNavigate();
 
 	const handleLogout = () => {
@@ -59,7 +62,34 @@ export const Header: FC = memo(() => {
 				Maker
 			</Heading>
 			<Flex gap='14px'>
-				{isAuthorized ? (
+				{(isInitialized && !user) ? (
+					<Flex gap='10px' align='center'>
+						<WrapItem>
+							<Button
+								to={AppRoutes.REGISTER}
+								as={RouterLink}
+								variant='outline'
+								color='whiteAlpha.900'
+								size='sm'
+								_hover={{ bg: 'gray.700' }}
+							>
+								{t('auth.register.button')}
+							</Button>
+						</WrapItem>
+						<WrapItem>
+							<Button
+								to={AppRoutes.LOGIN}
+								as={RouterLink}
+								variant='outline'
+								color='whiteAlpha.900'
+								size='sm'
+								_hover={{ bg: 'gray.700' }}
+							>
+								{t('auth.login.button')}
+							</Button>
+						</WrapItem>
+					</Flex>
+				) : (
 					<Flex>
 						<Link
 							as={RouterLink}
@@ -116,33 +146,6 @@ export const Header: FC = memo(() => {
 								</MenuItem>
 							</MenuList>
 						</Menu>
-					</Flex>
-				) : (
-					<Flex gap='10px' align='center'>
-						<WrapItem>
-							<Button
-								to={AppRoutes.REGISTER}
-								as={RouterLink}
-								variant='outline'
-								color='whiteAlpha.900'
-								size='sm'
-								_hover={{ bg: 'gray.700' }}
-							>
-								{t('auth.register.button')}
-							</Button>
-						</WrapItem>
-						<WrapItem>
-							<Button
-								to={AppRoutes.LOGIN}
-								as={RouterLink}
-								variant='outline'
-								color='whiteAlpha.900'
-								size='sm'
-								_hover={{ bg: 'gray.700' }}
-							>
-								{t('auth.login.button')}
-							</Button>
-						</WrapItem>
 					</Flex>
 				)}
 				<LangSwitcher />

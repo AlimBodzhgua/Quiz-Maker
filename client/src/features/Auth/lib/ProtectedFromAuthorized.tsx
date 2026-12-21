@@ -8,9 +8,9 @@ interface ProtectedFromAuthorizedProps {
 }
 
 export const ProtectedFromAuthorized: FC<ProtectedFromAuthorizedProps> = ({ children }) => {
-	const isAuthenticated = useUserStore((state) => state.user);
+	const user = useUserStore((state) => state.user);
 
-	if (isAuthenticated) {
+	if (user) {
 		return <Navigate to={AppRoutes.PUBLIC_QUIZZES} replace />;
 	}
 

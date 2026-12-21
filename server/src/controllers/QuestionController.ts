@@ -63,10 +63,6 @@ export const getAll = async (req: Request<QuestionParams>, res: Response, next: 
 
 		const questions = await QuestionModel.find({ quizId: req.params.quizId });
 
-		if (!questions.length) {
-			return next(ApiError.BadRequest('Questions not found'));
-		}
-
 		res.json(questions);
 	} catch (err) {
 		next(err);
